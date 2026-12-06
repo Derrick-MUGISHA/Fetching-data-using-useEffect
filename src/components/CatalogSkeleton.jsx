@@ -1,50 +1,69 @@
-import { Skeleton } from "boneyard-js/react";
-import CatalogNav from "./CatalogNav";
+import ProductsPage from "./ProductsPage";
 
-// Boneyard tuples use percentages for x and width, pixels for y, height and radius.
-const shapes = {
-  products: {
-    name: "product-card", width: 240, height: 332,
-    bones: [
-      [0, 0, 100, 192, 6], [0, 204, 72, 20, 4],
-      [0, 234, 96, 12, 3], [0, 254, 84, 12, 3],
-      [0, 278, 40, 16, 4], [0, 312, 44, 16, 4], [72, 312, 28, 16, 4],
-    ],
-  },
-  categories: {
-    name: "category-card", width: 240, height: 28,
-    bones: [[0, 4, 60, 20, 4]],
-  },
-  details: {
-    name: "product-details", width: 864, height: 650,
-    bones: [
-      [25, 0, 50, 32, 6], [0, 44, 100, 420, 6], [8, 478, 84, 16, 4],
-      [0, 518, 18, 32, 6], [70, 526, 30, 18, 4], [0, 572, 12, 16, 4],
-      [42, 572, 16, 16, 4], [78, 566, 22, 28, 6], [0, 610, 100, 40, 6],
-    ],
-  },
-};
+// Each skeleton copies the markup/classes of the real page it stands in for,
+// so swapping skeleton -> content doesn't shift the layout.
+const bar = "rounded bg-gray-300";
+
+function CategoriesSkeleton() {
+  return (
+    <ul aria-hidden="true" className="mt-4 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 animate-pulse">
+      {Array.from({ length: 12 }, (_, index) => (
+        <li key={index} className="rounded-md bg-gray-100 p-4 shadow-md">
+          {/* text-lg line = 28px */}
+          <div className="h-7 flex items-center">
+            <div className={`h-5 ${["w-1/2", "w-2/3", "w-3/5", "w-3/4"][index % 4]} ${bar}`} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DetailsSkeleton() {
+  return (
+    <div aria-hidden="true" className="w-full p-4 animate-pulse">
+      <section className="max-w-4xl mx-auto min-h-screen">
+        <div className="p-4 flex flex-col gap-2">
+          {/* title: text-2xl centered */}
+          <div className="h-8 flex justify-center items-center">
+            <div className={`h-6 w-1/2 ${bar}`} />
+          </div>
+          {/* image */}
+          <div className="w-full aspect-square rounded-md bg-gray-300" />
+          {/* description */}
+          <div className="flex flex-col items-center gap-2 py-1">
+            <div className={`h-4 w-11/12 ${bar}`} />
+            <div className={`h-4 w-3/4 ${bar}`} />
+          </div>
+          {/* category pill + price */}
+          <div className="flex justify-between items-center mt-2">
+            <div className="h-11 w-32 rounded-md bg-gray-300" />
+            <div className={`h-6 w-48 ${bar}`} />
+          </div>
+          {/* rating / stock / tags */}
+          <div className="flex justify-between items-center mt-2">
+            <div className={`h-5 w-24 ${bar}`} />
+            <div className={`h-5 w-24 ${bar}`} />
+            <div className="flex gap-4">
+              <div className={`h-8 w-16 ${bar}`} />
+              <div className={`h-8 w-16 ${bar}`} />
+            </div>
+          </div>
+          {/* return button */}
+          <div className="h-10 w-full rounded bg-gray-300 mt-4" />
+        </div>
+      </section>
+    </div>
+  );
+}
 
 export default function CatalogSkeleton({ layout, title }) {
-  const shape = shapes[layout];
-  const placeholder = <Skeleton name={shape.name} initialBones={shape} loading color="#d1d5db" />;
-  const products = layout === "products";
-
   return (
-    <div className={layout === "details" ? "mx-auto w-full max-w-4xl p-4" : "w-full max-w-6xl"}>
+    <>
       <p role="status" className="sr-only">{title}</p>
-      {products && <CatalogNav />}
-      {layout === "details" ? placeholder : (
-        <ul aria-hidden="true" className={products
-          ? "mt-4 grid grid-cols-4 gap-4"
-          : "mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"}>
-          {Array.from({ length: 12 }, (_, index) => (
-            <li key={index} className="rounded-md bg-gray-100 p-4 shadow-md">
-              {placeholder}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+      {layout === "products" && <ProductsPage products={[]} skeletonCount={12} />}
+      {layout === "categories" && <CategoriesSkeleton />}
+      {layout === "details" && <DetailsSkeleton />}
+    </>
   );
 }

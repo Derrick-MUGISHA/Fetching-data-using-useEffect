@@ -4,7 +4,7 @@ export default function PageDetails({product}) {
     console.log(data);
 
   return (
-    <div className="p-4">
+    <div className="w-full p-4">
         <section className="max-w-4xl mx-auto min-h-screen">
           <div className="p-4 flex flex-col gap-2">
             <h1 className="flex justify-center text-2xl font-bold">{data.title}</h1>

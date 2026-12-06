@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
+import ProductCardSkeleton from "./ProductCardSkeleton";
 
-export default function ProductsPage({ products }) {
-    const data = products || [];
-    console.log(data);
+export default function ProductsPage({ products, skeletonCount = 0 }) {
+  const items = Array.isArray(products) ? products : products?.products ?? [];
 
   return (
     <>
-      <div className="p-4 min-h-screen flex flex-col items-center justify-center">
+      <div className="w-full p-4 min-h-screen flex flex-col items-center">
           <section className="w-full max-w-7xl justify-center items-center">
-            <ul className="grid grid-col-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-col-4 gap-4 mt-4 h-full w-full">
-              {data.products.map((product) => (
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4 h-full w-full">
+              {items.map((product) => (
                 <li
                   className="bg-gray-100 p-4 rounded-md shadow-md"
                   key={product.id}
@@ -43,6 +43,9 @@ export default function ProductsPage({ products }) {
                     </span>
                   </div>
                 </li>
+              ))}
+              {Array.from({ length: skeletonCount }, (_, index) => (
+                <ProductCardSkeleton key={`skeleton-${index}`} />
               ))}
             </ul>
           </section>

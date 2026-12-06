@@ -19,7 +19,7 @@ export default function PageCategories() {
     .sort((a, b) => a.localeCompare(b));
 
   return (
-    <main className="min-h-screen p-4">
+    <main className="w-full min-h-screen p-4">
       <section className="mx-auto w-full max-w-7xl">
         {/* <CatalogNav /> */}
         <h1 className="sr-only">Categories</h1>

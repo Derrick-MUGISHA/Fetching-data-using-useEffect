@@ -1,11 +1,5 @@
-// import { ProductQuerry } from "../hooks/ProductQuerry";
-
-import { ProductQuerry } from "../hooks/ProductQuerry";
+import { ProductFeed } from "../components/ProductFeed"
 
 export default function HomePage() {
-    return (
-        <>
-        <ProductQuerry />
-        </>
-    )
+  return <ProductFeed />
 }
